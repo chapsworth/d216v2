@@ -1,0 +1,56 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User email"
+    },
+    "order_number": {
+      "type": "string",
+      "description": "Order number"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Order items"
+    },
+    "total": {
+      "type": "number",
+      "description": "Order total"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "refunded",
+        "cancelled"
+      ],
+      "default": "pending",
+      "description": "Order status"
+    },
+    "payment_method": {
+      "type": "string",
+      "description": "Payment method used"
+    }
+  },
+  "required": [
+    "user_email",
+    "order_number",
+    "total"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Article",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Article title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Article content in markdown"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Short excerpt"
+    },
+    "cover_image_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Article author"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "research",
+        "community",
+        "healing",
+        "policy",
+        "culture",
+        "science"
+      ],
+      "description": "Article category"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Publication date"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Article tags"
+    }
+  },
+  "required": [
+    "title",
+    "content"
+  ]
+}

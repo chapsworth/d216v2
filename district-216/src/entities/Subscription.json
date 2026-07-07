@@ -1,0 +1,64 @@
+{
+  "name": "Subscription",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User email"
+    },
+    "membership_tier": {
+      "type": "string",
+      "enum": [
+        "online",
+        "tdh",
+        "marquee",
+        "business"
+      ],
+      "description": "Membership tier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled",
+        "expired",
+        "pending"
+      ],
+      "default": "active",
+      "description": "Subscription status"
+    },
+    "billing_cycle": {
+      "type": "string",
+      "enum": [
+        "monthly",
+        "yearly"
+      ],
+      "description": "Billing cycle"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Subscription amount"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Subscription start date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Subscription end date"
+    },
+    "auto_renew": {
+      "type": "boolean",
+      "default": true,
+      "description": "Auto-renewal enabled"
+    }
+  },
+  "required": [
+    "user_email",
+    "membership_tier",
+    "billing_cycle",
+    "amount"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "description": "Message content"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Sender email"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Sender name"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "general",
+        "events",
+        "research",
+        "integration",
+        "local_meetups"
+      ],
+      "default": "general",
+      "description": "Chat channel"
+    },
+    "reply_to": {
+      "type": "string",
+      "description": "ID of message being replied to"
+    }
+  },
+  "required": [
+    "message",
+    "user_email",
+    "user_name"
+  ]
+}

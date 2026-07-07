@@ -1,0 +1,49 @@
+{
+  "name": "Comp",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Associated event ID"
+    },
+    "name": {
+      "type": "string",
+      "description": "Comp recipient full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Comp recipient email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Comp recipient phone number"
+    },
+    "role": {
+      "type": "string",
+      "description": "Role or reason for comp"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes about this comp"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "approved", "checked_in", "no_show"],
+      "default": "pending",
+      "description": "Comp status"
+    },
+    "check_in_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Check-in timestamp"
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Email of staff member who approved this comp"
+    }
+  },
+  "required": [
+    "event_id",
+    "name"
+  ]
+}

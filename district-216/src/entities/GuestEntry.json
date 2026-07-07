@@ -1,0 +1,43 @@
+{
+  "name": "GuestEntry",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Associated event ID"
+    },
+    "member_email": {
+      "type": "string",
+      "description": "Email of the member who brought the guest"
+    },
+    "member_name": {
+      "type": "string",
+      "description": "Name of the member who brought the guest"
+    },
+    "guest_name": {
+      "type": "string",
+      "description": "Name of the guest"
+    },
+    "check_in_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Check-in timestamp"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "checked_in"],
+      "default": "pending",
+      "description": "Guest entry status"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "event_id",
+    "member_email",
+    "member_name",
+    "guest_name"
+  ]
+}

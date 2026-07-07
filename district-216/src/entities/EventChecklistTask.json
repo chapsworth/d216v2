@@ -1,0 +1,71 @@
+{
+  "name": "EventChecklistTask",
+  "type": "object",
+  "properties": {
+    "task_name": {
+      "type": "string",
+      "description": "Name of the task"
+    },
+    "description": {
+      "type": "string",
+      "description": "Task description"
+    },
+    "task_category": {
+      "type": "string",
+      "enum": [
+        "setup",
+        "breakdown",
+        "cleaning",
+        "equipment",
+        "security"
+      ],
+      "default": "setup",
+      "description": "Task category"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium",
+      "description": "Priority level"
+    },
+    "assigned_volunteer_email": {
+      "type": "string",
+      "description": "Email of assigned volunteer"
+    },
+    "assigned_volunteer_name": {
+      "type": "string",
+      "description": "Name of assigned volunteer"
+    },
+    "is_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether task is completed"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Completion timestamp"
+    },
+    "completed_by": {
+      "type": "string",
+      "description": "Name of person who completed the task"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "event_id": {
+      "type": "string",
+      "description": "Associated event ID"
+    }
+  },
+  "required": [
+    "task_name",
+    "task_category",
+    "event_id"
+  ]
+}

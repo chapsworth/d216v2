@@ -1,0 +1,99 @@
+{
+  "name": "Member",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Member full name"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Member email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Member phone number"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["admin", "manager", "volunteer", "member"],
+      "default": "member",
+      "description": "Member role"
+    },
+    "membership_tier": {
+      "type": "string",
+      "enum": [
+        "online",
+        "tdh",
+        "marquee",
+        "business"
+      ],
+      "description": "Membership tier level"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Member biography"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Member interests and focus areas"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture URL"
+    },
+    "profile_photo_url": {
+      "type": "string",
+      "description": "Profile photo URL"
+    },
+    "joined_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date joined District 216"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Staff notes about this member"
+    },
+    "guests_remaining": {
+      "type": "number",
+      "default": 0,
+      "description": "Guest passes remaining for current period"
+    },
+    "guests_used_this_year": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of guest entries used this year"
+    },
+    "annual_guest_allowance": {
+      "type": "number",
+      "default": 0,
+      "description": "Total guest passes allowed per year"
+    },
+    "guests_used_this_year": {
+      "type": "number",
+      "description": "Guest passes used this year (resets annually)"
+    },
+    "circle_so_id": {
+      "type": "string",
+      "description": "Circle.so member ID for sync"
+    },
+    "wordpress_id": {
+      "type": "string",
+      "description": "WordPress user ID for sync"
+    },
+    "last_sync_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last sync timestamp from external services"
+    }
+  },
+  "required": []
+}

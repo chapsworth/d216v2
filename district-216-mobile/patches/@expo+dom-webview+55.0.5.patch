@@ -1,0 +1,18 @@
+diff --git a/node_modules/@expo/dom-webview/ios/DomWebView.swift b/node_modules/@expo/dom-webview/ios/DomWebView.swift
+index 27ed044..d810b6b 100644
+--- a/node_modules/@expo/dom-webview/ios/DomWebView.swift
++++ b/node_modules/@expo/dom-webview/ios/DomWebView.swift
+@@ -69,9 +69,10 @@ internal final class DomWebView: ExpoView, UIScrollViewDelegate, WKUIDelegate, W
+     }
+ 
+     if let source,
+-      let request = RCTConvert.nsurlRequest(source.toDictionary(appContext: appContext)),
+-      webView.url?.absoluteURL != request.url {
+-      webView.load(request)
++      let uriString = source.uri,
++      let url = URL(string: uriString),
++      webView.url?.absoluteURL != url {
++      webView.load(URLRequest(url: url))
+     }
+   }
+ 

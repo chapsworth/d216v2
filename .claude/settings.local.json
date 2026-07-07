@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"district-216\" status)",
+      "Bash(git -C \"district-216\" remote -v)",
+      "Bash(git -C \"district-216-mobile\" status)",
+      "Bash(git -C \"district-216-mobile\" remote -v)",
+      "Bash(cp -R district-216/.git /private/tmp/claude-502/-Users-Chapsworth-Documents-D216/54748f57-9b1c-4af2-a3b0-45aa3c7db6bb/scratchpad/git-backup/district-216.git)",
+      "Bash(cp -R district-216-mobile/.git /private/tmp/claude-502/-Users-Chapsworth-Documents-D216/54748f57-9b1c-4af2-a3b0-45aa3c7db6bb/scratchpad/git-backup/district-216-mobile.git)",
+      "Bash(cd \"/Users/Chapsworth/Documents/D216\" && rm -rf district-216/.git district-216-mobile/.git && echo \"removed nested .git dirs\" && find . -maxdepth 2 -name \".git\" 2>/dev/null)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

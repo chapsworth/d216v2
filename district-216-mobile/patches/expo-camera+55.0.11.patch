@@ -1,0 +1,32 @@
+diff --git a/node_modules/expo-camera/ios/Common/CameraPermissionsRequester.swift b/node_modules/expo-camera/ios/Common/CameraPermissionsRequester.swift
+--- a/node_modules/expo-camera/ios/Common/CameraPermissionsRequester.swift
++++ b/node_modules/expo-camera/ios/Common/CameraPermissionsRequester.swift
+@@ -19,11 +19,10 @@
+     if description != nil {
+       systemStatus = AVCaptureDevice.authorizationStatus(for: mediaType)
+     } else {
+-      RCTFatal(RCTErrorWithMessage("""
++      fatalError("""
+       This app is missing \(key),
+       so \(service) services will fail. Add this entry to your bundle's Info.plist.
+-      """))
+-      systemStatus = .denied
++      """)
+     }
+ 
+     return permissionWith(status: systemStatus)
+@@ -87,12 +86,11 @@
+     if let cameraUsuageDescription, let microphoneUsuageDescription {
+       systemStatus = AVCaptureDevice.authorizationStatus(for: mediaType)
+     } else {
+-      RCTFatal(RCTErrorWithMessage("""
++      fatalError("""
+       This app is missing either NSCameraUsageDescription or NSMicrophoneUsageDescription,
+       so audio/video services will fail. Add one of these entries to
+       your bundle's Info.plist
+-      """))
+-      systemStatus = .denied
++      """)
+     }
+ 
+     return permissionWith(status: systemStatus)

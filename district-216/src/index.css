@@ -1,0 +1,539 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DISTRICT 216 — Cosmic Design System
+   ============================================ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ============================================
+   D216 Custom Utility Classes
+   ============================================ */
+
+/* Headings use Space Grotesk */
+.d216-heading {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Cosmic floating stars background */
+@keyframes cosmic-drift {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-15px) translateX(5px); }
+  50% { transform: translateY(-25px) translateX(-5px); }
+  75% { transform: translateY(-10px) translateX(8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glass card effect */
+.d216-glass {
+  background: rgba(50, 16, 252, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(114, 124, 255, 0.15);
+}
+
+.d216-glass-strong {
+  background: rgba(50, 16, 252, 0.15);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(114, 124, 255, 0.25);
+}
+
+/* Gradient text */
+.d216-gradient-text {
+  background: linear-gradient(135deg, #3210FC 0%, #727CFF 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary button gradient */
+.d216-btn-primary {
+  background: linear-gradient(135deg, #3210FC 0%, #5a3dff 50%, #727CFF 100%);
+  background-size: 200% 200%;
+  transition: all 0.3s ease;
+}
+.d216-btn-primary:hover {
+  background-position: 100% 0;
+  box-shadow: 0 8px 32px rgba(50, 16, 252, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Glow effects */
+.d216-glow {
+  box-shadow: 0 0 20px rgba(50, 16, 252, 0.15),
+              0 0 60px rgba(50, 16, 252, 0.05);
+}
+
+.d216-glow-strong {
+  box-shadow: 0 0 30px rgba(50, 16, 252, 0.25),
+              0 0 80px rgba(50, 16, 252, 0.1),
+              inset 0 0 20px rgba(50, 16, 252, 0.05);
+}
+
+/* Smooth card hover */
+.d216-card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.d216-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(50, 16, 252, 0.2),
+              0 0 40px rgba(114, 124, 255, 0.1);
+  border-color: rgba(114, 124, 255, 0.4);
+}
+
+/* Native-style card (matches mobile cardBg/cardBorder) */
+.d216-card {
+  background: rgba(50, 16, 252, 0.1);
+  border: 1px solid rgba(50, 16, 252, 0.3);
+  border-radius: 12px;
+}
+
+/* Liquid glass morphism (matches mobile LiquidGlass) */
+.d216-liquid-glass {
+  background: rgba(20, 12, 60, 0.35);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(114, 124, 255, 0.22);
+  box-shadow: 0 8px 32px rgba(50, 16, 252, 0.15),
+              inset 0 1px 0 rgba(114, 124, 255, 0.1);
+}
+
+/* Liquid Glass modal — iOS 27 design language for all dialogs/sheets */
+.liquid-glass-modal {
+  background: rgba(20, 10, 40, 0.75) !important;
+  backdrop-filter: blur(24px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass-modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  border-radius: 20px 20px 0 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.liquid-glass-modal > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Category color badges */
+.d216-badge-marquee { background: rgba(168, 85, 247, 0.15); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3); }
+.d216-badge-interview { background: rgba(6, 182, 212, 0.15); color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); }
+.d216-badge-workshop { background: rgba(236, 72, 153, 0.15); color: #ec4899; border: 1px solid rgba(236, 72, 153, 0.3); }
+.d216-badge-panel { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.d216-badge-district_house { background: rgba(249, 115, 38, 0.15); color: #f97316; border: 1px solid rgba(249, 115, 38, 0.3); }
+.d216-badge-screening { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+.d216-badge-experience { background: rgba(99, 102, 241, 0.15); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.3); }
+.d216-badge-online { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+.d216-badge-roundtable { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+/* Tier accent colors */
+.d216-tier-online { border-color: #22c55e; }
+.d216-tier-tdh { border-color: #3b82f6; }
+.d216-tier-marquee { border-color: #a855f7; }
+.d216-tier-business { border-color: #f97316; }
+
+/* Section header (matches native 11px weight 700 uppercase tracking) */
+.d216-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #727CFF;
+}
+
+/* Filter pill (matches native pill shape) */
+.d216-pill {
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: all 0.2s ease;
+}
+.d216-pill-active {
+  background: #3210FC;
+  color: white;
+  box-shadow: 0 4px 16px rgba(50, 16, 252, 0.35);
+}
+.d216-pill-inactive {
+  background: rgba(50, 16, 252, 0.15);
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(50, 16, 252, 0.2);
+}
+.d216-pill-inactive:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(50, 16, 252, 0.25);
+}
+
+/* Mercury blob animation (hero background effect) */
+@keyframes mercury-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, -70px) scale(0.95); }
+  75% { transform: translate(40px, -30px) scale(1.02); }
+}
+@keyframes mercury-float-alt {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, -50px) scale(1.08); }
+  66% { transform: translate(30px, -20px) scale(0.92); }
+}
+
+/* Play button overlay */
+.d216-play-overlay {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.d216-play-overlay:hover {
+  background: rgba(50, 16, 252, 0.7);
+  transform: scale(1.1);
+}
+
+/* Date pill (floating date badge on cards) */
+.d216-date-pill {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Icon container (native 40x40 borderRadius 8 with colored bg) */
+.d216-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Section divider */
+.d216-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(114, 124, 255, 0.3), transparent);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(32, 18, 77, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 16, 252, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 16, 252, 0.6);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN SYSTEM
+   Breakpoints:
+     Mobile:  < 640px   (native-app-like)
+     Tablet:  640-1023px (2-col, wider padding)
+     Desktop: ≥ 1024px  (sidebar nav, multi-col)
+   ============================================ */
+
+/* Page container — adapts padding and max-width per breakpoint */
+.d216-page {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 640px) {
+  .d216-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 100%;
+  }
+}
+@media (min-width: 1024px) {
+  .d216-page {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1400px;
+  }
+}
+
+/* Page header — larger type and more space on desktop */
+.d216-page-header {
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .d216-page-header {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Responsive grid — auto-adapts columns per breakpoint */
+.d216-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .d216-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  .d216-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+}
+@media (min-width: 1280px) {
+  .d216-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Variant grids */
+.d216-grid-2 {
+  display: grid; gap: 1rem; grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .d216-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+
+.d216-grid-4 {
+  display: grid; gap: 1rem; grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .d216-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  .d216-grid-4 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1280px) {
+  .d216-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Desktop sidebar layout helper (content area when sidebar present) */
+.d216-with-sidebar {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .d216-with-sidebar {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+  }
+}
+
+/* Two-pane layout: main + sidebar at desktop */
+.d216-split {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .d216-split {
+    flex-direction: row;
+    gap: 2rem;
+  }
+  .d216-split-main { flex: 1; min-width: 0; }
+  .d216-split-aside { width: 340px; flex-shrink: 0; }
+}
+
+/* Chat/single-column pages — centered but wider on desktop */
+.d216-content-narrow {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 640px) {
+  .d216-content-narrow { max-width: 640px; }
+}
+@media (min-width: 1024px) {
+  .d216-content-narrow { max-width: 720px; }
+}
+
+/* Hero section that goes full-bleed on mobile, contained on desktop */
+.d216-hero {
+  width: 100%;
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .d216-hero {
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+}
+
+/* Desktop nav sidebar (hidden on mobile/tablet) */
+.d216-sidebar-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .d216-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 72px; /* below header */
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 40;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: rgba(15, 10, 46, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(114, 124, 255, 0.1);
+  }
+}
+
+/* Bottom nav — floating pill, visible on mobile/tablet, hidden on desktop */
+.d216-bottom-nav {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .d216-bottom-nav {
+    display: none;
+  }
+}
+
+/* Main content area shifts right when sidebar is present */
+.d216-main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+@media (min-width: 1024px) {
+  .d216-main {
+    margin-left: 260px;
+  }
+}
+
+/* Bottom padding: mobile needs room for bottom nav, desktop doesn't */
+.d216-page-bottom {
+  padding-bottom: 6rem; /* space for bottom nav */
+}
+@media (min-width: 1024px) {
+  .d216-page-bottom {
+    padding-bottom: 2rem;
+  }
+}

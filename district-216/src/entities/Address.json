@@ -1,0 +1,51 @@
+{
+  "name": "Address",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User email"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "billing",
+        "shipping"
+      ],
+      "description": "Address type"
+    },
+    "street_address": {
+      "type": "string",
+      "description": "Street address"
+    },
+    "city": {
+      "type": "string",
+      "description": "City"
+    },
+    "state": {
+      "type": "string",
+      "description": "State"
+    },
+    "zip_code": {
+      "type": "string",
+      "description": "ZIP code"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "Default address"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "street_address",
+    "city",
+    "state",
+    "zip_code"
+  ]
+}

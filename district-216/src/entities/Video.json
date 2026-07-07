@@ -1,0 +1,55 @@
+{
+  "name": "Video",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Video title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Video description"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "YouTube or video URL"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Video thumbnail"
+    },
+    "speaker_name": {
+      "type": "string",
+      "description": "Featured speaker"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Video duration in minutes"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "interview",
+        "workshop",
+        "panel",
+        "marquee_event",
+        "district_house"
+      ],
+      "description": "Video category"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Original event date"
+    },
+    "views": {
+      "type": "number",
+      "default": 0,
+      "description": "View count"
+    }
+  },
+  "required": [
+    "title",
+    "video_url"
+  ]
+}

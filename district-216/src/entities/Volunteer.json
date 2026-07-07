@@ -1,0 +1,49 @@
+{
+  "name": "Volunteer",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Associated event ID"
+    },
+    "name": {
+      "type": "string",
+      "description": "Volunteer full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Volunteer email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Volunteer phone number"
+    },
+    "role": {
+      "type": "string",
+      "description": "Volunteer role for this event"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes about this volunteer"
+    },
+    "profile_photo_url": {
+      "type": "string",
+      "description": "Profile photo URL"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "confirmed", "checked_in", "no_show"],
+      "default": "pending",
+      "description": "Volunteer status"
+    },
+    "check_in_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Check-in timestamp"
+    }
+  },
+  "required": [
+    "event_id",
+    "name"
+  ]
+}

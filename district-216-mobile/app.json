@@ -1,0 +1,94 @@
+{
+  "expo": {
+    "name": "D216",
+    "slug": "district-216",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "d216",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#20124D"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.district216.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "D216 uses the camera to scan QR codes for event check-in.",
+        "NSContactsUsageDescription": "D216 uses your contacts to help look up and add members."
+      }
+    },
+    "android": {
+      "package": "com.district216.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#20124D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA", "READ_CONTACTS", "WRITE_CONTACTS"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "D216 uses the camera to scan QR codes for event check-in."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#3210FC"
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-quick-actions",
+        {
+          "iosActions": [
+            {
+              "id": "0",
+              "title": "Check In",
+              "subtitle": "Open the staff check-in console",
+              "icon": "compose",
+              "params": { "href": "/staffcheckin" }
+            },
+            {
+              "id": "1",
+              "title": "Scan Tickets",
+              "subtitle": "Open the QR scanner",
+              "icon": "search",
+              "params": { "href": "/scanner" }
+            },
+            {
+              "id": "2",
+              "title": "Tonight's Events",
+              "subtitle": "View tonight's events",
+              "icon": "play",
+              "params": { "href": "/dashboard" }
+            }
+          ]
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.421332116936-v84hh9mj4dqad6qgsfdalagaq4k7hvrq"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "D216 uses your contacts to help look up and add members."
+        }
+      ]
+    ]
+  }
+}

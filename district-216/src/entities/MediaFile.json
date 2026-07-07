@@ -1,0 +1,55 @@
+{
+  "name": "MediaFile",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Media title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Media description"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded file"
+    },
+    "file_type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "document",
+        "audio"
+      ],
+      "description": "Type of media file"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "event",
+        "article",
+        "general",
+        "logo",
+        "marketing"
+      ],
+      "description": "Media category"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for organizing media"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "File size in bytes"
+    }
+  },
+  "required": [
+    "title",
+    "file_url",
+    "file_type"
+  ]
+}

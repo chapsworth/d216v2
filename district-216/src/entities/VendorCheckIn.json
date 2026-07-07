@@ -1,0 +1,67 @@
+{
+  "name": "VendorCheckIn",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Associated event ID"
+    },
+    "vendor_id": {
+      "type": "string",
+      "description": "Reference to Vendor entity ID"
+    },
+    "vendor_name": {
+      "type": "string",
+      "description": "Vendor display name"
+    },
+    "contact_person": {
+      "type": "string",
+      "description": "Name of the contact person at the event"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Vendor contact email"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Vendor contact phone"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["food", "beverage", "merchandise", "service", "wellness", "art"],
+      "description": "Vendor category"
+    },
+    "setup_location": {
+      "type": "string",
+      "description": "Physical setup location at the venue"
+    },
+    "equipment_notes": {
+      "type": "string",
+      "description": "Equipment and setup notes"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "checked_in", "setup_complete", "checked_out"],
+      "default": "pending",
+      "description": "Vendor check-in status"
+    },
+    "check_in_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Check-in timestamp"
+    },
+    "check_out_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Check-out timestamp"
+    }
+  },
+  "required": [
+    "event_id",
+    "vendor_name"
+  ]
+}

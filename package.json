@@ -1,0 +1,12 @@
+{
+  "name": "d216-workspace",
+  "private": true,
+  "workspaces": [
+    "district-216",
+    "district-216-mobile"
+  ],
+  "devDependencies": {
+    "@types/react": "~19.2.10",
+    "typescript": "~5.9.2"
+  }
+}

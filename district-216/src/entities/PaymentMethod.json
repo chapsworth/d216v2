@@ -1,0 +1,45 @@
+{
+  "name": "PaymentMethod",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User email"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "card",
+        "bank_account",
+        "paypal"
+      ],
+      "description": "Payment method type"
+    },
+    "last_four": {
+      "type": "string",
+      "description": "Last 4 digits"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Card brand (Visa, Mastercard, etc.)"
+    },
+    "expiry_month": {
+      "type": "string",
+      "description": "Expiry month"
+    },
+    "expiry_year": {
+      "type": "string",
+      "description": "Expiry year"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "Default payment method"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "last_four"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "RSVP",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Event ID"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "User email who RSVPed"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "User full name"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "going",
+        "maybe",
+        "not_going"
+      ],
+      "default": "going",
+      "description": "RSVP status"
+    },
+    "guest_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of additional guests"
+    },
+    "check_in_code": {
+      "type": "string",
+      "description": "Unique check-in code for QR scanning"
+    },
+    "pin": {
+      "type": "string",
+      "description": "5-digit PIN for manual check-in"
+    }
+  },
+  "required": [
+    "event_id",
+    "user_email"
+  ]
+}

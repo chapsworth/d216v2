@@ -1,0 +1,145 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Event title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Event description"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "district_house",
+        "marquee",
+        "online"
+      ],
+      "description": "Type of event"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "interview",
+        "roundtable",
+        "screening",
+        "workshop",
+        "panel",
+        "experience"
+      ],
+      "description": "Event category"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event start date and time"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event end date and time"
+    },
+    "location": {
+      "type": "string",
+      "description": "Event location / address"
+    },
+    "venue": {
+      "type": "string",
+      "description": "Venue name"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Event poster/image"
+    },
+    "speaker_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Featured speakers"
+    },
+    "max_attendees": {
+      "type": "number",
+      "description": "Maximum number of attendees"
+    },
+    "capacity": {
+      "type": "number",
+      "description": "Total event capacity from ticketing platform"
+    },
+    "ticket_price": {
+      "type": "number",
+      "description": "Base ticket price"
+    },
+    "ticket_url": {
+      "type": "string",
+      "description": "External ticket purchase URL"
+    },
+    "required_tier": {
+      "type": "string",
+      "enum": [
+        "online",
+        "tdh",
+        "marquee",
+        "business"
+      ],
+      "description": "Minimum membership tier required"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "description": "Whether the event is featured"
+    },
+    "is_members_only": {
+      "type": "boolean",
+      "description": "Members-only event"
+    },
+    "is_tonight_list": {
+      "type": "boolean",
+      "description": "Active tonight list event"
+    },
+    "eventbrite_id": {
+      "type": "string",
+      "description": "Eventbrite event ID"
+    },
+    "eventbrite_event_id": {
+      "type": "string",
+      "description": "Eventbrite event ID (alternate)"
+    },
+    "eventbrite_url": {
+      "type": "string",
+      "description": "Eventbrite event URL"
+    },
+    "eventbrite_discount_url": {
+      "type": "string",
+      "description": "Eventbrite discount code URL"
+    },
+    "eventbrite_last_sync": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last Eventbrite attendee sync"
+    },
+    "humanitix_id": {
+      "type": "string",
+      "description": "Humanitix event ID"
+    },
+    "humanitix_event_id": {
+      "type": "string",
+      "description": "Humanitix event ID (alternate)"
+    },
+    "humanitix_url": {
+      "type": "string",
+      "description": "Humanitix event URL"
+    },
+    "humanitix_last_sync": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last Humanitix order sync"
+    }
+  },
+  "required": [
+    "title",
+    "event_type",
+    "date"
+  ]
+}

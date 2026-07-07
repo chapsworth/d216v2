@@ -1,0 +1,54 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+supabase/.env.secrets
+**/.xcode.env.local
+
+# macOS
+.DS_Store
+
+# Expo / mobile
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+/district-216-mobile/ios
+/district-216-mobile/android
+supabase/.temp/
+
+# web build
+dist-ssr/
+.vercel/
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# keys/certs
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+*.tsbuildinfo

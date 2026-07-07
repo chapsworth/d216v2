@@ -1,0 +1,68 @@
+{
+  "name": "Vendor",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Vendor name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Vendor description"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Vendor logo image"
+    },
+    "banner_url": {
+      "type": "string",
+      "description": "Vendor banner image"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "food",
+        "beverage",
+        "merchandise",
+        "service",
+        "wellness",
+        "art"
+      ],
+      "description": "Vendor category"
+    },
+    "menu_url": {
+      "type": "string",
+      "description": "External link to vendor's menu or website"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Vendor contact email"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Vendor contact phone"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether vendor is currently active"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Featured vendor"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Vendor tags"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "menu_url"
+  ]
+}
